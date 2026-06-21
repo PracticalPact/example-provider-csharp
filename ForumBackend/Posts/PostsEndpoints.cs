@@ -53,6 +53,6 @@ public static class PostsEndpoints
         }
         
         string postId = postRepository.Add(userId.Value, body.Title, body.Content);
-        return TypedResults.Created($"/posts/{postId}", new { title = body.Title, content = body.Content });
+        return TypedResults.Created($"/posts/{postId}", new { id = postId, title = body.Title, content = body.Content });
     }
 }
