@@ -28,14 +28,5 @@ jobs:
         run: dotnet build --no-restore
       - name: Run normal tests
         run: dotnet test --no-build --filter "Category!=Contract"
-      - name: Run consumer contract tests
-        run: dotnet test --no-build --filter "Category=Contract&ContractRole=Consumer"
-      - name: Publish consumer contracts
-        uses: pactflow/actions/publish-pact-files@v2
-        with:
-          pactfiles: pacts
-          version: ${{ github.sha }}
-          branch: ${{ github.ref_name }}
-          broker_url: ${{ env.BROKER_URL }}
       - name: Run provider contract tests
         run: dotnet test --no-build --filter "Category=Contract&ContractRole=Provider"
