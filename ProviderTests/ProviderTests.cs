@@ -15,7 +15,7 @@ namespace ContractTests;
 public class ProviderTests(ITestOutputHelper output)
 {
     [Fact]
-    [Trait("Category", "Contract")]
+    [Trait("TestCategory", "Contract")]
     [Trait("ContractRole", "Provider")]
     public async Task ProviderContractTest()
     {

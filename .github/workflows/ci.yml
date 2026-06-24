@@ -27,6 +27,6 @@ jobs:
       - name: Build
         run: dotnet build --no-restore
       - name: Run normal tests
-        run: dotnet test --no-build --filter "Category!=Contract"
+        run: dotnet test --no-build --filter "TestCategory!=Contract"
       - name: Run provider contract tests
-        run: dotnet test --no-build --filter "Category=Contract&ContractRole=Provider"
+        run: dotnet test --no-build --filter "TestCategory=Contract&ContractRole=Provider"
